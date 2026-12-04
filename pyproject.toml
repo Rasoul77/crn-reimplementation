@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crn-reimplementation"
+version = "0.1.0"
+description = "Standalone PyTorch implementation of CRN-R18 for nuScenes mini evaluation"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "pillow>=10",
+    "pyquaternion>=0.9.9",
+    "torch>=2.7.1",
+    "torchvision>=0.22.1",
+]
+
+[project.optional-dependencies]
+evaluation = ["nuscenes-devkit==1.2.0", "scipy"]
+
+[project.urls]
+"Original CRN" = "https://github.com/youngskkim/CRN"
+"CRN paper" = "https://arxiv.org/abs/2304.00670"
+
+[project.scripts]
+crn-check-env = "crn_reimplementation.check_env:main"
+crn-convert-checkpoint = "crn_reimplementation.convert_checkpoint:main"
+crn-evaluate = "crn_reimplementation.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
